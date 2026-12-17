@@ -1,0 +1,10 @@
+# raw dataset (download from Kaggle)
+data/raw/*.csv
+data/raw/*.xls
+
+# credentials and local files
+.env
+*.pbix.bak
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store

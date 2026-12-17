@@ -1,0 +1,91 @@
+Shape: (30000, 25) | nulls: 0 | duplicate rows: 0
+Recoded undocumented codes: EDUCATION 345 rows -> Others, MARRIAGE 54 rows -> Others
+Customers with at least one negative bill (credit balance): 1930
+Saved cleaned data with 42 columns
+
+Base default rate: 22.12%  (6636 of 30000)
+
+--- Default rate by DELAY_STATUS_LATEST ---
+                       count  default_rate  lift_vs_base
+DELAY_STATUS_LATEST                                     
+Paid in full / no use   8445         0.156         0.706
+Revolving (min pay)    14737         0.128         0.579
+1 month late            3688         0.339         1.535
+2+ months late          3130         0.696         3.144
+
+--- Default rate by MONTHS_DELAYED ---
+                count  default_rate  lift_vs_base
+MONTHS_DELAYED                                   
+0               19931         0.117         0.529
+1                4426         0.298         1.348
+2                1899         0.388         1.752
+3                1154         0.509         2.300
+4                 951         0.573         2.591
+5                 298         0.574         2.594
+6                1341         0.703         3.179
+
+--- Default rate by TREND_LABEL ---
+             count  default_rate  lift_vs_base
+TREND_LABEL                                   
+Improving     3935         0.263         1.188
+Stable       18164         0.160         0.724
+Worsening     7901         0.341         1.542
+
+--- Default rate by LIMIT_BAND ---
+            count  default_rate  lift_vs_base
+LIMIT_BAND                                   
+Very low     7676         0.318         1.437
+Low          4822         0.258         1.166
+Medium       6123         0.199         0.898
+High         5421         0.169         0.762
+Very high    5958         0.138         0.624
+
+--- Default rate by AGE_BAND ---
+          count  default_rate  lift_vs_base
+AGE_BAND                                   
+21-25      3871         0.267         1.205
+26-30      7142         0.201         0.911
+31-35      5796         0.194         0.878
+36-40      4917         0.216         0.977
+41-50      6005         0.233         1.053
+51-60      1997         0.252         1.141
+60+         272         0.268         1.213
+
+--- Default rate by EDU_LABEL ---
+                 count  default_rate  lift_vs_base
+EDU_LABEL                                         
+Graduate school  10585         0.192         0.870
+High school       4917         0.252         1.137
+Others             468         0.071         0.319
+University       14030         0.237         1.073
+
+--- Default rate by MARRIAGE_LABEL ---
+                count  default_rate  lift_vs_base
+MARRIAGE_LABEL                                   
+Married         13659         0.235         1.061
+Others            377         0.236         1.067
+Single          15964         0.209         0.946
+
+--- Default rate by SEX_LABEL ---
+           count  default_rate  lift_vs_base
+SEX_LABEL                                   
+Female     18112         0.208         0.939
+Male       11888         0.242         1.093
+
+=== STATISTICAL TESTS ===
+Chi-square EDU_LABEL vs DEFAULT: chi2=160.4, dof=3, p=1.5e-34, Cramer's V=0.073
+Chi-square MARRIAGE_LABEL vs DEFAULT: chi2=28.1, dof=2, p=7.79e-07, Cramer's V=0.031
+Chi-square SEX_LABEL vs DEFAULT: chi2=47.7, dof=1, p=4.94e-12, Cramer's V=0.040
+Chi-square AGE_BAND vs DEFAULT: chi2=107.2, dof=6, p=8.03e-21, Cramer's V=0.060
+Chi-square LIMIT_BAND vs DEFAULT: chi2=799.1, dof=4, p=1.19e-171, Cramer's V=0.163
+Chi-square DELAY_STATUS_LATEST vs DEFAULT: chi2=5335.8, dof=3, p=0, Cramer's V=0.422
+Mann-Whitney UTIL_LATEST: median defaulters=0.493, non-defaulters=0.267, p=3.42e-36
+Mann-Whitney UTIL_AVG: median defaulters=0.463, non-defaulters=0.242, p=4.22e-57
+Mann-Whitney PAYMENT_RATIO_AVG: median defaulters=0.072, non-defaulters=0.198, p=4.13e-113
+Mann-Whitney LIMIT_BAL: median defaulters=90000.000, non-defaulters=150000.000, p=1.23e-189
+Mann-Whitney AGE: median defaulters=34.000, non-defaulters=34.000, p=0.373
+
+=== EXPOSURE (NT$, latest month bill) ===
+Total outstanding bill: 1,537,381,257
+Customers 2+ months late in latest month: 3130 (10.4%), default rate 69.6%, outstanding 197,038,144 (12.8% of total)
+Outstanding bill held by customers who defaulted: 321,953,609 (20.9% of total)
