@@ -37,7 +37,6 @@ A bank loses money when credit card customers stop paying. This project analyses
 **Default of Credit Card Clients** (UCI Machine Learning Repository, also on Kaggle): 30,000 customers of a Taiwanese bank, April to September 2005, 25 columns covering credit limit, demographics, 6 months of repayment status, bill amounts, payment amounts and whether the customer defaulted the next month.
 
 - Kaggle: https://www.kaggle.com/datasets/uciml/default-of-credit-card-clients-dataset
-- The raw file is not stored in this repo. Download `UCI_Credit_Card.csv` and put it in `data/raw/`.
 - All money values are in **NT$ (New Taiwan dollars)**.
 
 ## Tech stack
@@ -46,7 +45,7 @@ A bank loses money when credit card customers stop paying. This project analyses
 |---|---|
 | Wrangling, EDA, statistics | Python, Pandas, NumPy, Matplotlib, Seaborn, SciPy |
 | Database and modelling | MySQL 8, star schema, SQL (CTEs, window functions) |
-| Loading | SQLAlchemy, PyMySQL (or plain SQL insert scripts) |
+| MySQL |
 | Dashboard | Power BI Desktop, DAX |
 
 ---
@@ -136,13 +135,13 @@ Groups are ordered by money at risk. Priority 2 actually defaults slightly more 
 Connected to MySQL (Import mode), with the model above and DAX measures documented in [`powerbi/dax_measures.md`](powerbi/dax_measures.md).
 
 **Page 1: Executive overview**
-![Page 1](docs/dashboard/page1_executive_overview.png)
+![Page 1](docs/dashboard/1-executive_overview.png)
 
 **Page 2: Risk segmentation**
-![Page 2](docs/dashboard/page2_risk_segmentation.png)
+![Page 2](docs/dashboard/2-risk_segmentation.png)
 
 **Page 3: Early warning trend**
-![Page 3](docs/dashboard/page3_early_warning.png)
+![Page 3](docs/dashboard/page3-early_warning.png)
 
 ---
 
@@ -161,31 +160,6 @@ Connected to MySQL (Import mode), with the model above and DAX measures document
 - **Rare groups are noisy.** Customers 4 or more months late number only 9 to 76 per group, so their individual default rates are unstable.
 - **Repayment code meanings (-2, 0)** are an interpretation, as noted above.
 - **No loss or cost data**, so the project measures exposure (outstanding balance), not financial loss.
-
----
-
-## How to reproduce
-
-```bash
-# 1. Install
-pip install -r requirements.txt
-
-# 2. Put UCI_Credit_Card.csv in data/raw/, then clean, engineer features, run stats and charts
-python analysis.py data/raw/UCI_Credit_Card.csv
-#    (or open notebooks/credit_default_analysis.ipynb)
-
-# 3. Build the database: run sql/schema.sql in MySQL Workbench
-
-# 4. Load the data, either:
-#    a) edit credentials in sql/load_to_mysql.py, then
-python sql/load_to_mysql.py data/processed/clean_data.csv
-#    b) or run sql/insert_scripts/01_...sql to 08_...sql in order, in any SQL editor
-
-# 5. Run sql/analysis_queries.sql (expect 30,000 / 6 / 11 / 180,000 rows in Q1)
-
-# 6. Power BI: Get data > MySQL database > localhost / credit_risk,
-#    then add the measures from powerbi/dax_measures.md
-```
 
 ## Repository structure
 
@@ -211,4 +185,6 @@ python sql/load_to_mysql.py data/processed/clean_data.csv
 
 ## Author
 
-*Your name* | *LinkedIn link* | *Email*
+Abhishek Negi | *www.linkedin.com/in/
+abhisheknegi-data-scientist
+| abhinegiofficial13@gmail.com |
